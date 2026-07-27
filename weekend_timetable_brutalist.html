@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekend Timetable // Brutalist Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap');
+
+        * { font-family: 'JetBrains Mono', monospace; }
+
+        .brutalist-border { border: 4px solid black; }
+        .brutalist-border-thick { border: 6px solid black; }
+
+        .concrete-bg {
+            background-color: #c0c0c0;
+            background-image: url("https://www.transparenttextures.com/patterns/concrete-wall-2.png");
+            background-attachment: fixed;
+        }
+
+        .section-card {
+            border: 3px solid black;
+            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+        }
+
+        .row-grid {
+            display: grid;
+            grid-template-columns: 50px 150px 1fr 190px;
+        }
+        @media (max-width: 768px) {
+            .row-grid { grid-template-columns: 42px 110px 1fr 100px; }
+        }
+
+        .row-grid + .row-grid { border-top: 2px solid black; }
+
+        .cell { padding: 0.75rem 1rem; display: flex; align-items: center; }
+        .cell-time { border-right: 2px solid black; font-weight: 800; font-size: 0.8rem; }
+        .cell-activity { font-weight: 500; font-size: 0.85rem; text-transform: uppercase; }
+        .cell-category { border-left: 2px solid black; justify-content: flex-end; }
+
+        .tag {
+            font-size: 0.6rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            padding: 0.2rem 0.5rem;
+            text-align: right;
+            text-transform: uppercase;
+        }
+
+        .highlight-row { background-color: #0D9488; color: white; }
+        .highlight-row .cell-time { border-right-color: black; }
+        .highlight-row .cell-category { border-left-color: black; }
+        .highlight-row .tag { background: black; color: white; }
+
+        .learn-row { background-color: #F59E0B; color: black; }
+        .learn-row .cell-time { border-right-color: black; }
+        .learn-row .cell-category { border-left-color: black; }
+        .learn-row .tag { background: black; color: white; }
+
+        .row-normal .tag { background: white; color: black; border: 1px solid black; }
+
+        .checkbox-cell { padding: 0.75rem; display: flex; align-items: center; justify-content: center; border-right: 2px solid black; }
+        .checkbox-control { position: relative; width: 1.25rem; height: 1.25rem; display: block; cursor: pointer; }
+        .checkbox { appearance: none; -webkit-appearance: none; width: 1.25rem; height: 1.25rem; margin: 0; border: 2px solid black; border-radius: 0; background: white; cursor: pointer; display: block; }
+        .checkbox:checked { background: black; }
+        .checkbox-icon { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: white; font-size: 0.95rem; pointer-events: none; }
+        .checkbox:checked + .checkbox-icon { display: flex; }
+        .bg-black .checkbox-cell { border-right-color: white; }
+        .row-grid.is-done { opacity: 0.5; }
+        .row-grid.is-done .cell-activity { text-decoration: line-through; }
+        .progress-bar { height: 20px; border: 2px solid black; background: white; }
+        .progress-bar-fill { height: 100%; width: 0; background: black; transition: width 0.2s linear; }
+        .progress-item { border-top: 2px solid black; padding: 0.75rem 0; }
+        .progress-list { text-transform: uppercase; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen concrete-bg p-4 md:p-8">
+        <div class="w-full max-w-[1100px] mx-auto brutalist-border-thick bg-white p-6 md:p-10 flex flex-col gap-10">
+
+            <!-- Header -->
+            <header class="pb-4 border-b-4 border-black">
+                <h1 class="text-3xl md:text-5xl font-extrabold tracking-tighter">WEEKEND TIMETABLE</h1>
+                <p class="text-sm md:text-base font-bold mt-2 tracking-wide">
+                    WAKE 8:00 AM // SLEEP 11:00 PM // ~5.5 HRS AWS+AI LEARNING / DAY
+                </p>
+                <div class="flex gap-4 mt-3 text-[10px] font-bold">
+                    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3" style="background:#F59E0B;border:1px solid black;"></span> DEEP LEARNING BLOCK</span>
+                    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3" style="background:#0D9488;border:1px solid black;"></span> FAITH / SLEEP ANCHOR</span>
+                </div>
+            </header>
+
+            <!-- SATURDAY -->
+            <section class="flex flex-col gap-4">
+                <div class="flex items-center gap-3">
+                    <iconify-icon icon="ph:basket-bold" class="text-3xl"></iconify-icon>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">SATURDAY &mdash; CATCH-UP + LEARNING + SOCIAL</h2>
+                </div>
+                <div class="section-card bg-white">
+                    <div class="row-grid bg-black text-white">
+                        <div class="cell cell-time" style="border-right-color:white;">TIME</div>
+                        <div class="cell cell-activity">ACTIVITY</div>
+                        <div class="cell cell-category" style="border-left-color:white;">CATEGORY</div>
+                    </div>
+
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">8:00 &ndash; 8:10 AM</div>
+                        <div class="cell cell-activity">Wake up + <strong>Fajr Namaz</strong> <span class="italic font-normal normal-case">(adjust &mdash; Fajr comes before sunrise)</span></div>
+                        <div class="cell cell-category"><span class="tag">Sleep &amp; Wake / Faith</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">8:10 &ndash; 8:35 AM</div>
+                        <div class="cell cell-activity">Exercise/workout + stretching</div>
+                        <div class="cell cell-category"><span class="tag">Health &amp; Fitness</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">8:35 &ndash; 9:00 AM</div>
+                        <div class="cell cell-activity">Breakfast</div>
+                        <div class="cell cell-category"><span class="tag">Meals &amp; Hydration</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">9:00 &ndash; 9:15 AM</div>
+                        <div class="cell cell-activity">Grooming/skincare</div>
+                        <div class="cell cell-category"><span class="tag">Personal Care</span></div>
+                    </div>
+                    <div class="row-grid learn-row">
+                        <div class="cell cell-time">9:15 &ndash; 12:00 PM</div>
+                        <div class="cell cell-activity"><strong>AWS Roadmap &mdash; Deep Learning Block 1 (priority)</strong></div>
+                        <div class="cell cell-category"><span class="tag">Career Growth</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">12:00 &ndash; 1:00 PM</div>
+                        <div class="cell cell-activity">Groceries/shopping</div>
+                        <div class="cell cell-category"><span class="tag">Household &amp; Errands</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">1:00 &ndash; 1:30 PM</div>
+                        <div class="cell cell-activity">Lunch</div>
+                        <div class="cell cell-category"><span class="tag">Meals &amp; Hydration</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">1:30 &ndash; 1:45 PM</div>
+                        <div class="cell cell-activity"><strong>Dhuhr Namaz</strong></div>
+                        <div class="cell cell-category"><span class="tag">Faith</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">1:45 &ndash; 2:15 PM</div>
+                        <div class="cell cell-activity"><strong>Power nap</strong></div>
+                        <div class="cell cell-category"><span class="tag">Sleep &amp; Wake</span></div>
+                    </div>
+                    <div class="row-grid learn-row">
+                        <div class="cell cell-time">2:15 &ndash; 4:15 PM</div>
+                        <div class="cell cell-activity"><strong>AI Engineer/AI Agents Roadmap &mdash; Deep Learning Block 2</strong></div>
+                        <div class="cell cell-category"><span class="tag">Career Growth</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">4:15 &ndash; 5:00 PM</div>
+                        <div class="cell cell-activity">Laundry (bulk) + house chores</div>
+                        <div class="cell cell-category"><span class="tag">Household &amp; Errands</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">5:00 &ndash; 5:15 PM</div>
+                        <div class="cell cell-activity"><strong>Asr Namaz</strong></div>
+                        <div class="cell cell-category"><span class="tag">Faith</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">5:15 &ndash; 5:40 PM</div>
+                        <div class="cell cell-activity">Budget/finance review</div>
+                        <div class="cell cell-category"><span class="tag">Finance</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">5:40 &ndash; 7:15 PM</div>
+                        <div class="cell cell-activity">Meeting friends / family outing</div>
+                        <div class="cell cell-category"><span class="tag">Family &amp; Relationships</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">7:15 &ndash; 7:30 PM</div>
+                        <div class="cell cell-activity"><strong>Maghrib Namaz</strong> <span class="italic font-normal normal-case">(adjust to sunset)</span></div>
+                        <div class="cell cell-category"><span class="tag">Faith</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">7:30 &ndash; 8:00 PM</div>
+                        <div class="cell cell-activity">Dinner</div>
+                        <div class="cell cell-category"><span class="tag">Meals &amp; Hydration</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">8:00 &ndash; 8:15 PM</div>
+                        <div class="cell cell-activity"><strong>Isha Namaz</strong></div>
+                        <div class="cell cell-category"><span class="tag">Faith</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">8:15 &ndash; 8:45 PM</div>
+                        <div class="cell cell-activity">Cricket / light hobby</div>
+                        <div class="cell cell-category"><span class="tag">Hobbies</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">8:45 &ndash; 9:05 PM</div>
+                        <div class="cell cell-activity">Journaling + review the day</div>
+                        <div class="cell cell-category"><span class="tag">Planning</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">9:05 &ndash; 10:15 PM</div>
+                        <div class="cell cell-activity">Buffer/entertainment/family time</div>
+                        <div class="cell cell-category"><span class="tag">Buffer</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">10:15 &ndash; 11:00 PM</div>
+                        <div class="cell cell-activity">Wind-down</div>
+                        <div class="cell cell-category"><span class="tag">Sleep &amp; Wake</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">11:00 PM</div>
+                        <div class="cell cell-activity"><strong>Sleep</strong></div>
+                        <div class="cell cell-category"><span class="tag">Sleep &amp; Wake</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SUNDAY -->
+            <section class="flex flex-col gap-4">
+                <div class="flex items-center gap-3">
+                    <iconify-icon icon="ph:armchair-bold" class="text-3xl"></iconify-icon>
+                    <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">SUNDAY &mdash; REST + LEARNING + PREP FOR THE WEEK</h2>
+                </div>
+                <div class="section-card bg-white">
+                    <div class="row-grid bg-black text-white">
+                        <div class="cell cell-time" style="border-right-color:white;">TIME</div>
+                        <div class="cell cell-activity">ACTIVITY</div>
+                        <div class="cell cell-category" style="border-left-color:white;">CATEGORY</div>
+                    </div>
+
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">8:00 &ndash; 8:10 AM</div>
+                        <div class="cell cell-activity">Wake up + <strong>Fajr Namaz</strong> <span class="italic font-normal normal-case">(adjust to actual time)</span></div>
+                        <div class="cell cell-category"><span class="tag">Sleep &amp; Wake / Faith</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">8:10 &ndash; 8:35 AM</div>
+                        <div class="cell cell-activity">Light exercise/stretching</div>
+                        <div class="cell cell-category"><span class="tag">Health &amp; Fitness</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">8:35 &ndash; 9:00 AM</div>
+                        <div class="cell cell-activity">Breakfast</div>
+                        <div class="cell cell-category"><span class="tag">Meals &amp; Hydration</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">9:00 &ndash; 9:15 AM</div>
+                        <div class="cell cell-activity">Grooming/skincare</div>
+                        <div class="cell cell-category"><span class="tag">Personal Care</span></div>
+                    </div>
+                    <div class="row-grid learn-row">
+                        <div class="cell cell-time">9:15 &ndash; 12:00 PM</div>
+                        <div class="cell cell-activity"><strong>AWS Roadmap &mdash; Deep Learning Block 1 (priority)</strong></div>
+                        <div class="cell cell-category"><span class="tag">Career Growth</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">12:00 &ndash; 1:00 PM</div>
+                        <div class="cell cell-activity">Meal prep for the week</div>
+                        <div class="cell cell-category"><span class="tag">Household &amp; Errands</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">1:00 &ndash; 1:30 PM</div>
+                        <div class="cell cell-activity">Lunch</div>
+                        <div class="cell cell-category"><span class="tag">Meals &amp; Hydration</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">1:30 &ndash; 1:45 PM</div>
+                        <div class="cell cell-activity"><strong>Dhuhr Namaz</strong></div>
+                        <div class="cell cell-category"><span class="tag">Faith</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">1:45 &ndash; 2:15 PM</div>
+                        <div class="cell cell-activity"><strong>Power nap</strong></div>
+                        <div class="cell cell-category"><span class="tag">Sleep &amp; Wake</span></div>
+                    </div>
+                    <div class="row-grid learn-row">
+                        <div class="cell cell-time">2:15 &ndash; 4:15 PM</div>
+                        <div class="cell cell-activity"><strong>AI Engineer/AI Agents Roadmap &mdash; Deep Learning Block 2</strong></div>
+                        <div class="cell cell-category"><span class="tag">Career Growth</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">4:15 &ndash; 4:45 PM</div>
+                        <div class="cell cell-activity">Politics &mdash; reading/analysis (deeper)</div>
+                        <div class="cell cell-category"><span class="tag">Career Growth (long-term)</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">4:45 &ndash; 5:00 PM</div>
+                        <div class="cell cell-activity">Weekly goal review + next week's priorities</div>
+                        <div class="cell cell-category"><span class="tag">Planning</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">5:00 &ndash; 5:15 PM</div>
+                        <div class="cell cell-activity"><strong>Asr Namaz</strong></div>
+                        <div class="cell cell-category"><span class="tag">Faith</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">5:15 &ndash; 6:30 PM</div>
+                        <div class="cell cell-activity">Family time / rest</div>
+                        <div class="cell cell-category"><span class="tag">Family &amp; Relationships</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">6:30 &ndash; 6:45 PM</div>
+                        <div class="cell cell-activity"><strong>Maghrib Namaz</strong> <span class="italic font-normal normal-case">(adjust to sunset)</span></div>
+                        <div class="cell cell-category"><span class="tag">Faith</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">6:45 &ndash; 7:15 PM</div>
+                        <div class="cell cell-activity">Dinner</div>
+                        <div class="cell cell-category"><span class="tag">Meals &amp; Hydration</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">7:15 &ndash; 7:30 PM</div>
+                        <div class="cell cell-activity"><strong>Isha Namaz</strong></div>
+                        <div class="cell cell-category"><span class="tag">Faith</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">7:30 &ndash; 8:00 PM</div>
+                        <div class="cell cell-activity">English/Communication practice (light)</div>
+                        <div class="cell cell-category"><span class="tag">Side Learning</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">8:00 &ndash; 8:20 PM</div>
+                        <div class="cell cell-activity">Journaling + reflect on the week</div>
+                        <div class="cell cell-category"><span class="tag">Planning</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">8:20 &ndash; 9:30 PM</div>
+                        <div class="cell cell-activity">Buffer/rest/entertainment</div>
+                        <div class="cell cell-category"><span class="tag">Buffer</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">9:30 &ndash; 11:00 PM</div>
+                        <div class="cell cell-activity">Early wind-down (reset sleep before Monday)</div>
+                        <div class="cell cell-category"><span class="tag">Sleep &amp; Wake</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">11:00 PM</div>
+                        <div class="cell cell-activity"><strong>Sleep</strong></div>
+                        <div class="cell cell-category"><span class="tag">Sleep &amp; Wake</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Note -->
+            <div class="brutalist-border p-4 bg-yellow-100 text-xs font-bold flex items-start gap-3">
+                <iconify-icon icon="ph:warning-bold" class="text-xl flex-shrink-0"></iconify-icon>
+                <span>NOTE: FAJR, DHUHR, MAGHRIB, ISHA SHIFT DAY TO DAY WITH SUNRISE/SUNSET &mdash; CHECK A PRAYER APP WEEKLY AND NUDGE THESE SLOTS. ASR AND THE LEARNING BLOCKS STAY FIXED.</span>
+            </div>
+
+            <div class="p-4 brutalist-border text-center bg-slate-50 italic text-xs font-bold">
+                ~5.5 HRS AWS + AI LEARNING / DAY &mdash; EXECUTION IS EVERYTHING.
+            </div>
+
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const storageKey = 'weekend_timetable_state';
+            const getToday = () => {
+                const date = new Date();
+                return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+            };
+            const today = getToday();
+            let state = { date: today, checkedRows: {} };
+
+            try {
+                const saved = JSON.parse(localStorage.getItem(storageKey));
+                if (saved && saved.date === today && saved.checkedRows && typeof saved.checkedRows === 'object') {
+                    state = { date: today, checkedRows: saved.checkedRows };
+                }
+            } catch (error) {
+                // Checkboxes continue to work in memory when localStorage is unavailable.
+            }
+
+            const saveState = () => {
+                try {
+                    localStorage.setItem(storageKey, JSON.stringify(state));
+                } catch (error) {
+                    // Persistence is optional; the current page state remains usable.
+                }
+            };
+
+            document.querySelectorAll('.row-grid.bg-black').forEach((header) => {
+                const headerCell = document.createElement('div');
+                headerCell.className = 'checkbox-cell text-[0.55rem] font-extrabold';
+                headerCell.textContent = 'DONE';
+                header.prepend(headerCell);
+            });
+
+            const seenIds = {};
+            const scheduleRows = Array.from(document.querySelectorAll('.row-grid')).filter((row) => !row.classList.contains('bg-black'));
+            scheduleRows.forEach((row) => {
+                const time = row.querySelector('.cell-time').textContent.replace(/\s+/g, ' ').trim();
+                const activity = row.querySelector('.cell-activity').textContent.replace(/\s+/g, ' ').trim();
+                const slug = `${time}-${activity}`.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+                seenIds[slug] = (seenIds[slug] || 0) + 1;
+                const rowId = `${slug}-${seenIds[slug]}`;
+                row.dataset.rowId = rowId;
+                row.dataset.time = time;
+                row.dataset.activity = activity;
+
+                const checkboxCell = document.createElement('div');
+                checkboxCell.className = 'checkbox-cell';
+                const label = document.createElement('label');
+                label.className = 'checkbox-control';
+                label.setAttribute('aria-label', `Mark ${time}: ${activity} complete`);
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.className = 'checkbox';
+                checkbox.checked = Boolean(state.checkedRows[rowId]);
+                const icon = document.createElement('iconify-icon');
+                icon.className = 'checkbox-icon';
+                icon.setAttribute('icon', 'ph:check-bold');
+                icon.setAttribute('aria-hidden', 'true');
+                label.append(checkbox, icon);
+                checkboxCell.append(label);
+                row.prepend(checkboxCell);
+                row.classList.toggle('is-done', checkbox.checked);
+
+                checkbox.addEventListener('change', () => {
+                    if (state.date !== getToday()) {
+                        state = { date: getToday(), checkedRows: {} };
+                        scheduleRows.forEach((item) => {
+                            item.querySelector('.checkbox').checked = false;
+                            item.classList.remove('is-done');
+                        });
+                    }
+                    if (checkbox.checked) state.checkedRows[rowId] = true;
+                    else delete state.checkedRows[rowId];
+                    row.classList.toggle('is-done', checkbox.checked);
+                    saveState();
+                    renderProgress();
+                });
+            });
+
+            const progressSection = document.createElement('section');
+            progressSection.id = 'todays-progress';
+            progressSection.className = 'section-card bg-white';
+            progressSection.innerHTML = `
+                <div class="bg-black text-white px-4 py-3 font-extrabold uppercase">TODAY'S PROGRESS</div>
+                <div class="p-4">
+                    <div id="progress-count" class="text-3xl md:text-4xl font-extrabold">0 / 0 DONE</div>
+                    <div class="progress-bar mt-4" aria-label="Daily completion progress"><div id="progress-fill" class="progress-bar-fill"></div></div>
+                    <div id="progress-list" class="progress-list mt-4"></div>
+                </div>`;
+            const footer = Array.from(document.querySelectorAll('.brutalist-border.text-center')).find((element) => element.textContent.includes('EXECUTION IS EVERYTHING'));
+            footer.parentNode.insertBefore(progressSection, footer);
+
+            const renderProgress = () => {
+                const completed = scheduleRows.filter((row) => row.querySelector('.checkbox').checked);
+                document.getElementById('progress-count').textContent = `${completed.length} / ${scheduleRows.length} DONE`;
+                document.getElementById('progress-fill').style.width = `${scheduleRows.length ? (completed.length / scheduleRows.length) * 100 : 0}%`;
+                const list = document.getElementById('progress-list');
+                list.replaceChildren();
+                if (!completed.length) {
+                    const placeholder = document.createElement('div');
+                    placeholder.textContent = 'NOTHING LOGGED YET — CHECK OFF ITEMS ABOVE AS YOU COMPLETE THEM.';
+                    list.append(placeholder);
+                    return;
+                }
+                completed.forEach((row) => {
+                    const item = document.createElement('div');
+                    item.className = 'progress-item';
+                    item.textContent = `${row.dataset.time} — ${row.dataset.activity}`;
+                    list.append(item);
+                });
+            };
+
+            saveState();
+            renderProgress();
+        });
+    </script>
+</body>
+</html>
