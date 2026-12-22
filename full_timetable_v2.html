@@ -13,12 +13,17 @@
         .brutalist-border-thick { border: 6px solid black; }
         .concrete-bg { background-color: #c0c0c0; background-image: url("https://www.transparenttextures.com/patterns/concrete-wall-2.png"); background-attachment: fixed; }
         .section-card { border: 3px solid black; box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); }
-        .row-grid { display: grid; grid-template-columns: 50px 150px 1fr 190px; }
-        @media (max-width: 768px) { .row-grid { grid-template-columns: 42px 110px 1fr 100px; } }
+        .row-grid { display: grid; grid-template-columns: 50px 165px 1fr 185px; }
+        @media (max-width: 768px) { .row-grid { grid-template-columns: 42px 110px 1fr 96px; } }
         .row-grid + .row-grid { border-top: 2px solid black; }
         .cell { padding: 0.75rem 1rem; display: flex; align-items: center; }
         .cell-time { border-right: 2px solid black; font-weight: 800; font-size: 0.8rem; }
-        .cell-activity { font-weight: 500; font-size: 0.85rem; text-transform: uppercase; }
+        .cell-activity { font-weight: 500; font-size: 0.85rem; }
+        .activity-title { text-transform: uppercase; font-weight: 700; }
+        .substeps { margin-top: 0.4rem; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.75rem; font-weight: 400; }
+        .row-normal .substeps { color: #334155; }
+        .highlight-row .substeps { color: rgba(255, 255, 255, 0.92); }
+        .substep-time { font-weight: 700; margin-right: 0.35rem; }
         .cell-category { border-left: 2px solid black; justify-content: flex-end; }
         .tag { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.03em; padding: 0.2rem 0.5rem; text-align: right; text-transform: uppercase; }
         .highlight-row { background-color: #0D9488; color: white; }
@@ -34,7 +39,7 @@
         .checkbox:checked + .checkbox-icon { display: flex; }
         .bg-black .checkbox-cell { border-right-color: white; }
         .row-grid.is-done { opacity: 0.5; }
-        .row-grid.is-done .cell-activity { text-decoration: line-through; }
+        .row-grid.is-done .activity-title { text-decoration: line-through; }
         .progress-bar { height: 20px; border: 2px solid black; background: white; }
         .progress-bar-fill { height: 100%; width: 0; background: black; transition: width 0.2s linear; }
         .progress-item { border-top: 2px solid black; padding: 0.75rem 0; }
@@ -46,76 +51,194 @@
         <div class="w-full max-w-[1100px] mx-auto brutalist-border-thick bg-white p-6 md:p-10 flex flex-col gap-10">
             <header class="pb-4 border-b-4 border-black">
                 <h1 class="text-3xl md:text-5xl font-extrabold tracking-tighter">FULL DAILY TIMETABLE</h1>
-                <p class="text-sm md:text-base font-bold mt-2 tracking-wide">WAKE 6:00 AM // FOCUS MODE // SLEEP 10:30 PM</p>
+                <p class="text-sm md:text-base font-bold mt-2 tracking-wide">WAKE 6:00 AM // JOB 10:00 AM&ndash;5:00 PM // MON&ndash;SAT // SLEEP 10:30 PM</p>
             </header>
 
             <section class="flex flex-col gap-4">
-                <div class="flex items-center gap-3"><iconify-icon icon="ph:sun-horizon-bold" class="text-3xl"></iconify-icon><h2 class="text-xl md:text-2xl font-extrabold tracking-tight">MORNING (6:00 &ndash; 9:00 AM)</h2></div>
+                <div class="flex items-center gap-3"><iconify-icon icon="ph:sun-horizon-bold" class="text-3xl"></iconify-icon><h2 class="text-xl md:text-2xl font-extrabold tracking-tight">MORNING (6:00 &ndash; 10:00 AM)</h2></div>
                 <div class="section-card bg-white">
-                    <div class="row-grid bg-black text-white"><div class="cell cell-time" style="border-right-color:white;">TIME</div><div class="cell cell-activity">ACTIVITY</div><div class="cell cell-category" style="border-left-color:white;">CATEGORY</div></div>
-                    <div class="row-grid highlight-row"><div class="cell cell-time">6:00 &ndash; 6:10 AM</div><div class="cell cell-activity">Wake up + <strong>Fajr Namaz</strong> <span class="italic font-normal normal-case">(adjust to actual Fajr time)</span></div><div class="cell cell-category"><span class="tag">Sleep &amp; Wake / Faith</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">6:10 &ndash; 6:20 AM</div><div class="cell cell-activity">Water intake</div><div class="cell cell-category"><span class="tag">Meals &amp; Hydration</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">6:20 &ndash; 6:45 AM</div><div class="cell cell-activity">Grooming + skincare</div><div class="cell cell-category"><span class="tag">Personal Care</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">6:45 &ndash; 7:25 AM</div><div class="cell cell-activity">Workout + stretching</div><div class="cell cell-category"><span class="tag">Health &amp; Fitness</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">7:25 &ndash; 7:35 AM</div><div class="cell cell-activity">Meditation/breathing</div><div class="cell cell-category"><span class="tag">Health &amp; Fitness</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">7:35 &ndash; 8:00 AM</div><div class="cell cell-activity">Breakfast</div><div class="cell cell-category"><span class="tag">Meals &amp; Hydration</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">8:00 &ndash; 8:40 AM</div><div class="cell cell-activity">Deen &mdash; Quran + Islamic learning</div><div class="cell cell-category"><span class="tag">Faith &amp; Learning</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">8:40 &ndash; 9:00 AM</div><div class="cell cell-activity">Chores + expense check</div><div class="cell cell-category"><span class="tag">Household / Finance</span></div></div>
+                    <div class="row-grid bg-black text-white"><div class="cell cell-time" style="border-right-color:white;">TIME</div><div class="cell cell-activity"><span class="activity-title">ACTIVITY</span></div><div class="cell cell-category" style="border-left-color:white;">CATEGORY</div></div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">6:00 &ndash; 6:20 AM</div>
+                        <div class="cell cell-activity">
+                            <div>
+                                <div class="activity-title">Wake up and go to masjid</div>
+                                <ul class="substeps">
+                                    <li><span class="substep-time">6:00 &ndash; 6:03</span> Get up, no phone</li>
+                                    <li><span class="substep-time">6:03 &ndash; 6:08</span> Drink water, use washroom</li>
+                                    <li><span class="substep-time">6:08 &ndash; 6:15</span> Brush and wudu</li>
+                                    <li><span class="substep-time">6:15 &ndash; 6:20</span> Walk to masjid</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="cell cell-category"><span class="tag">Sleep &amp; Wake</span></div>
+                    </div>
+                    <div class="row-grid highlight-row">
+                        <div class="cell cell-time">6:25 &ndash; 6:45 AM</div>
+                        <div class="cell cell-activity">
+                            <div>
+                                <div class="activity-title">Fajr</div>
+                                <ul class="substeps">
+                                    <li><span class="substep-time">6:25 &ndash; 6:40</span> Jamaat and dhikr</li>
+                                    <li><span class="substep-time">6:40 &ndash; 6:45</span> Return home</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="cell cell-category"><span class="tag">Faith</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">6:45 &ndash; 7:00 AM</div>
+                        <div class="cell cell-activity">
+                            <div>
+                                <div class="activity-title">Quran</div>
+                                <ul class="substeps">
+                                    <li><span class="substep-time">6:45 &ndash; 6:55</span> Read Quran with meaning</li>
+                                    <li><span class="substep-time">6:55 &ndash; 7:00</span> One hadith</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="cell cell-category"><span class="tag">Faith &amp; Learning</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">7:00 &ndash; 7:20 AM</div>
+                        <div class="cell cell-activity">
+                            <div>
+                                <div class="activity-title">Workout</div>
+                                <ul class="substeps">
+                                    <li><span class="substep-time">7:00 &ndash; 7:03</span> Warm-up</li>
+                                    <li><span class="substep-time">7:03 &ndash; 7:17</span> Push-ups, squats, lunges, plank</li>
+                                    <li><span class="substep-time">7:17 &ndash; 7:20</span> Stretching</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="cell cell-category"><span class="tag">Health &amp; Fitness</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">7:20 &ndash; 8:30 AM</div>
+                        <div class="cell cell-activity">
+                            <div>
+                                <div class="activity-title">AI Engineering</div>
+                                <ul class="substeps">
+                                    <li><span class="substep-time">7:20 &ndash; 7:45</span> Learn one topic</li>
+                                    <li><span class="substep-time">7:45 &ndash; 8:25</span> Code it yourself</li>
+                                    <li><span class="substep-time">8:25 &ndash; 8:30</span> Write what you learned</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="cell cell-category"><span class="tag">Career Growth</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">8:30 &ndash; 9:30 AM</div>
+                        <div class="cell cell-activity">
+                            <div>
+                                <div class="activity-title">Get ready</div>
+                                <ul class="substeps">
+                                    <li><span class="substep-time">8:30 &ndash; 8:55</span> Bath, skincare, dress</li>
+                                    <li><span class="substep-time">8:55 &ndash; 9:20</span> Breakfast</li>
+                                    <li><span class="substep-time">9:20 &ndash; 9:30</span> Note expenses, pack bag</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="cell cell-category"><span class="tag">Personal Care</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">9:30 &ndash; 10:00 AM</div>
+                        <div class="cell cell-activity"><span class="activity-title">Travel: <span class="font-normal normal-case">English podcast</span></span></div>
+                        <div class="cell cell-category"><span class="tag">Commute &amp; Learning</span></div>
+                    </div>
                 </div>
             </section>
 
             <section class="flex flex-col gap-4">
-                <div class="flex items-center gap-3"><iconify-icon icon="ph:brain-bold" class="text-3xl"></iconify-icon><h2 class="text-xl md:text-2xl font-extrabold tracking-tight">DEEP WORK (9:00 AM &ndash; 2:15 PM)</h2></div>
+                <div class="flex items-center gap-3"><iconify-icon icon="ph:briefcase-bold" class="text-3xl"></iconify-icon><h2 class="text-xl md:text-2xl font-extrabold tracking-tight">JOB (10:00 AM &ndash; 5:00 PM)</h2></div>
                 <div class="section-card bg-white">
-                    <div class="row-grid bg-black text-white"><div class="cell cell-time" style="border-right-color:white;">TIME</div><div class="cell cell-activity">ACTIVITY</div><div class="cell cell-category" style="border-left-color:white;">CATEGORY</div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">9:00 AM &ndash; 12:00 PM</div><div class="cell cell-activity">AI Engineering &mdash; theory + coding (MAIN FOCUS)</div><div class="cell cell-category"><span class="tag">Career Growth</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">12:00 &ndash; 12:15 PM</div><div class="cell cell-activity">Break</div><div class="cell cell-category"><span class="tag">Buffer</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">12:15 &ndash; 1:15 PM</div><div class="cell cell-activity">AI Engineering &mdash; portfolio project / GitHub</div><div class="cell cell-category"><span class="tag">Career Growth</span></div></div>
-                    <div class="row-grid highlight-row"><div class="cell cell-time">1:15 &ndash; 1:35 PM</div><div class="cell cell-activity"><strong>Lunch</strong></div><div class="cell cell-category"><span class="tag">Meals &amp; Hydration</span></div></div>
-                    <div class="row-grid highlight-row"><div class="cell cell-time">1:35 &ndash; 1:50 PM</div><div class="cell cell-activity"><strong>Dhuhr Namaz</strong></div><div class="cell cell-category"><span class="tag">Faith</span></div></div>
-                    <div class="row-grid highlight-row"><div class="cell cell-time">1:50 &ndash; 2:15 PM</div><div class="cell cell-activity"><strong>Power nap</strong></div><div class="cell cell-category"><span class="tag">Sleep &amp; Wake</span></div></div>
+                    <div class="row-grid bg-black text-white"><div class="cell cell-time" style="border-right-color:white;">TIME</div><div class="cell cell-activity"><span class="activity-title">ACTIVITY</span></div><div class="cell cell-category" style="border-left-color:white;">CATEGORY</div></div>
+                    <div class="row-grid row-normal"><div class="cell cell-time">10:00 &ndash; 10:15 AM</div><div class="cell cell-activity"><span class="activity-title">Plan top 3 tasks</span></div><div class="cell cell-category"><span class="tag">Work Core</span></div></div>
+                    <div class="row-grid row-normal"><div class="cell cell-time">10:15 AM &ndash; 1:30 PM</div><div class="cell cell-activity"><span class="activity-title">Focused work, hardest task first</span></div><div class="cell cell-category"><span class="tag">Work Core</span></div></div>
+                    <div class="row-grid highlight-row"><div class="cell cell-time">1:30 &ndash; 1:45 PM</div><div class="cell cell-activity"><span class="activity-title">Dhuhr</span></div><div class="cell cell-category"><span class="tag">Faith</span></div></div>
+                    <div class="row-grid highlight-row"><div class="cell cell-time">1:45 &ndash; 2:15 PM</div><div class="cell cell-activity"><span class="activity-title">Lunch and short walk</span></div><div class="cell cell-category"><span class="tag">Meals &amp; Wellness</span></div></div>
+                    <div class="row-grid row-normal"><div class="cell cell-time">2:15 &ndash; 4:45 PM</div><div class="cell cell-activity"><span class="activity-title">Work, meetings, messages</span></div><div class="cell cell-category"><span class="tag">Work Core</span></div></div>
+                    <div class="row-grid highlight-row"><div class="cell cell-time">4:45 &ndash; 5:00 PM</div><div class="cell cell-activity"><span class="activity-title">Asr, <span class="font-normal normal-case">then note tomorrow&rsquo;s first task</span></span></div><div class="cell cell-category"><span class="tag">Faith &amp; Wrap-up</span></div></div>
                 </div>
             </section>
 
             <section class="flex flex-col gap-4">
-                <div class="flex items-center gap-3"><iconify-icon icon="ph:sun-bold" class="text-3xl"></iconify-icon><h2 class="text-xl md:text-2xl font-extrabold tracking-tight">AFTERNOON (2:15 &ndash; 5:45 PM)</h2></div>
+                <div class="flex items-center gap-3"><iconify-icon icon="ph:moon-stars-bold" class="text-3xl"></iconify-icon><h2 class="text-xl md:text-2xl font-extrabold tracking-tight">EVENING (5:00 &ndash; 10:30 PM)</h2></div>
                 <div class="section-card bg-white">
-                    <div class="row-grid bg-black text-white"><div class="cell cell-time" style="border-right-color:white;">TIME</div><div class="cell cell-activity">ACTIVITY</div><div class="cell cell-category" style="border-left-color:white;">CATEGORY</div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">2:15 &ndash; 3:15 PM</div><div class="cell cell-activity">Job search + market trends</div><div class="cell cell-category"><span class="tag">Career Growth</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">3:15 &ndash; 3:25 PM</div><div class="cell cell-activity">Eye rest/walk</div><div class="cell cell-category"><span class="tag">Health &amp; Fitness</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">3:25 &ndash; 4:25 PM</div><div class="cell cell-activity">YouTube channel work</div><div class="cell cell-category"><span class="tag">Creator</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">4:25 &ndash; 5:30 PM</div><div class="cell cell-activity">Cricket</div><div class="cell cell-category"><span class="tag">Health &amp; Fitness / Hobbies</span></div></div>
-                    <div class="row-grid highlight-row"><div class="cell cell-time">5:30 &ndash; 5:45 PM</div><div class="cell cell-activity"><strong>Asr Namaz</strong></div><div class="cell cell-category"><span class="tag">Faith</span></div></div>
+                    <div class="row-grid bg-black text-white"><div class="cell cell-time" style="border-right-color:white;">TIME</div><div class="cell cell-activity"><span class="activity-title">ACTIVITY</span></div><div class="cell cell-category" style="border-left-color:white;">CATEGORY</div></div>
+                    <div class="row-grid row-normal"><div class="cell cell-time">5:00 &ndash; 5:30 PM</div><div class="cell cell-activity"><span class="activity-title">Travel: <span class="font-normal normal-case">politics and news</span></span></div><div class="cell cell-category"><span class="tag">Commute &amp; Learning</span></div></div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">5:30 &ndash; 6:05 PM</div>
+                        <div class="cell cell-activity">
+                            <div>
+                                <div class="activity-title">Snack and rest</div>
+                                <ul class="substeps">
+                                    <li><span class="substep-time">5:30 &ndash; 5:40</span> Change and freshen up</li>
+                                    <li><span class="substep-time">5:40 &ndash; 5:55</span> Light snack and water</li>
+                                    <li><span class="substep-time">5:55 &ndash; 6:05</span> Wudu, go to masjid</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="cell cell-category"><span class="tag">Meals &amp; Prep</span></div>
+                    </div>
+                    <div class="row-grid highlight-row"><div class="cell cell-time">6:07 &ndash; 6:25 PM</div><div class="cell cell-activity"><span class="activity-title">Maghrib: <span class="font-normal normal-case">jamaat, then return</span></span></div><div class="cell cell-category"><span class="tag">Faith</span></div></div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">6:25 &ndash; 7:30 PM</div>
+                        <div class="cell cell-activity">
+                            <div>
+                                <div class="activity-title">AI project</div>
+                                <ul class="substeps">
+                                    <li><span class="substep-time">6:25 &ndash; 6:35</span> Pick one small task</li>
+                                    <li><span class="substep-time">6:35 &ndash; 7:20</span> Build and test</li>
+                                    <li><span class="substep-time">7:20 &ndash; 7:30</span> Push to GitHub</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="cell cell-category"><span class="tag">Career Growth</span></div>
+                    </div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">7:30 &ndash; 8:00 PM</div>
+                        <div class="cell cell-activity">
+                            <div>
+                                <div class="activity-title">Communication</div>
+                                <ul class="substeps">
+                                    <li><span class="substep-time">7:30 &ndash; 7:40</span> Record yourself speaking</li>
+                                    <li><span class="substep-time">7:40 &ndash; 7:50</span> Listen and note mistakes</li>
+                                    <li><span class="substep-time">7:50 &ndash; 8:00</span> Record again</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="cell cell-category"><span class="tag">Career Growth</span></div>
+                    </div>
+                    <div class="row-grid highlight-row"><div class="cell cell-time">8:05 &ndash; 8:40 PM</div><div class="cell cell-activity"><span class="activity-title">Isha: <span class="font-normal normal-case">wudu, jamaat at 8:15, return</span></span></div><div class="cell cell-category"><span class="tag">Faith</span></div></div>
+                    <div class="row-grid row-normal"><div class="cell cell-time">8:40 &ndash; 9:05 PM</div><div class="cell cell-activity"><span class="activity-title">Dinner <span class="font-normal normal-case">with family, no phones</span></span></div><div class="cell cell-category"><span class="tag">Meals &amp; Family</span></div></div>
+                    <div class="row-grid row-normal"><div class="cell cell-time">9:05 &ndash; 9:40 PM</div><div class="cell cell-activity"><span class="activity-title">Job search (Mon/Wed/Fri): <span class="font-normal normal-case">apply to 2&ndash;3 roles.</span> YouTube (other workdays): <span class="font-normal normal-case">script, record or edit</span></span></div><div class="cell cell-category"><span class="tag">Career &amp; Creator</span></div></div>
+                    <div class="row-grid row-normal"><div class="cell cell-time">9:40 &ndash; 10:00 PM</div><div class="cell cell-activity"><span class="activity-title">AI revision: <span class="font-normal normal-case">recall the day&rsquo;s topic, note doubts</span></span></div><div class="cell cell-category"><span class="tag">Career Growth</span></div></div>
+                    <div class="row-grid row-normal">
+                        <div class="cell cell-time">10:00 &ndash; 10:30 PM</div>
+                        <div class="cell cell-activity">
+                            <div>
+                                <div class="activity-title">Wind down</div>
+                                <ul class="substeps">
+                                    <li><span class="substep-time">10:00 &ndash; 10:10</span> Journal and plan tomorrow</li>
+                                    <li><span class="substep-time">10:10 &ndash; 10:25</span> Relax</li>
+                                    <li><span class="substep-time">10:25 &ndash; 10:30</span> Phone away, set alarm</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="cell cell-category"><span class="tag">Planning &amp; Rest</span></div>
+                    </div>
+                    <div class="row-grid highlight-row"><div class="cell cell-time">10:30 PM</div><div class="cell cell-activity"><span class="activity-title">Sleep</span></div><div class="cell cell-category"><span class="tag">Sleep &amp; Wake</span></div></div>
                 </div>
             </section>
 
-            <section class="flex flex-col gap-4">
-                <div class="flex items-center gap-3"><iconify-icon icon="ph:moon-stars-bold" class="text-3xl"></iconify-icon><h2 class="text-xl md:text-2xl font-extrabold tracking-tight">EVENING (5:45 &ndash; 10:30 PM)</h2></div>
-                <div class="section-card bg-white">
-                    <div class="row-grid bg-black text-white"><div class="cell cell-time" style="border-right-color:white;">TIME</div><div class="cell cell-activity">ACTIVITY</div><div class="cell cell-category" style="border-left-color:white;">CATEGORY</div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">5:45 &ndash; 6:15 PM</div><div class="cell cell-activity">English learning</div><div class="cell cell-category"><span class="tag">Side Learning</span></div></div>
-                    <div class="row-grid highlight-row"><div class="cell cell-time">6:15 &ndash; 6:30 PM</div><div class="cell cell-activity"><strong>Maghrib Namaz</strong> <span class="italic font-normal normal-case">(adjust to sunset time)</span></div><div class="cell cell-category"><span class="tag">Faith</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">6:30 &ndash; 7:15 PM</div><div class="cell cell-activity">Communication skills &mdash; speaking, recording, review (SECOND FOCUS)</div><div class="cell cell-category"><span class="tag">Career Growth</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">7:15 &ndash; 7:45 PM</div><div class="cell cell-activity">Family / friends</div><div class="cell cell-category"><span class="tag">Family</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">7:45 &ndash; 8:10 PM</div><div class="cell cell-activity">Politics &mdash; reading/news</div><div class="cell cell-category"><span class="tag">Side Learning</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">8:10 &ndash; 8:30 PM</div><div class="cell cell-activity">Dinner</div><div class="cell cell-category"><span class="tag">Meals &amp; Hydration</span></div></div>
-                    <div class="row-grid highlight-row"><div class="cell cell-time">8:30 &ndash; 8:45 PM</div><div class="cell cell-activity"><strong>Isha Namaz</strong></div><div class="cell cell-category"><span class="tag">Faith</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">8:45 &ndash; 9:15 PM</div><div class="cell cell-activity">Task K</div><div class="cell cell-category"><span class="tag">Personal</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">9:15 &ndash; 10:00 PM</div><div class="cell cell-activity">Lens Notes</div><div class="cell cell-category"><span class="tag">Personal</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">10:00 &ndash; 10:10 PM</div><div class="cell cell-activity">Journaling + plan next day</div><div class="cell cell-category"><span class="tag">Planning</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">10:10 &ndash; 10:25 PM</div><div class="cell cell-activity">Buffer/rest</div><div class="cell cell-category"><span class="tag">Buffer</span></div></div>
-                    <div class="row-grid row-normal"><div class="cell cell-time">10:25 &ndash; 10:30 PM</div><div class="cell cell-activity">Screen-off/wind-down</div><div class="cell cell-category"><span class="tag">Sleep &amp; Wake</span></div></div>
-                    <div class="row-grid highlight-row"><div class="cell cell-time">10:30 PM</div><div class="cell cell-activity"><strong>Sleep</strong></div><div class="cell cell-category"><span class="tag">Sleep &amp; Wake</span></div></div>
-                </div>
-            </section>
-
-            <div class="brutalist-border p-4 bg-yellow-100 text-xs font-bold flex items-start gap-3"><iconify-icon icon="ph:warning-bold" class="text-xl flex-shrink-0"></iconify-icon><span>NOTE: FAJR, DHUHR, MAGHRIB, ISHA SHIFT SLIGHTLY DAY TO DAY &mdash; CHECK A PRAYER APP WEEKLY AND NUDGE TIMES BY A FEW MINUTES. LENS NOTES: FULL FILMS ON WEEKENDS, SHORT CLIPS/NOTES ON WEEKDAYS.</span></div>
+            <div class="brutalist-border p-4 bg-yellow-100 text-xs font-bold flex items-start gap-3"><iconify-icon icon="ph:warning-bold" class="text-xl flex-shrink-0"></iconify-icon><span>NOTE: WORKDAY SCHEDULE (MON&ndash;SAT). FAJR, DHUHR, MAGHRIB, AND ISHA SHIFT SLIGHTLY DAY TO DAY &mdash; CHECK A PRAYER APP WEEKLY AND ADJUST TIMES BY A FEW MINUTES AS NEEDED. 9:05&ndash;9:40 PM ALTERNATES BETWEEN JOB SEARCH (MON/WED/FRI) AND YOUTUBE (TUE/THU/SAT).</span></div>
             <div class="p-4 brutalist-border text-center bg-slate-50 italic text-xs font-bold">EXECUTION IS EVERYTHING.</div>
         </div>
     </div>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const storageKey = 'weekday_timetable_state';
+            const storageKey = 'weekday_timetable_state_v3';
             const getToday = () => {
                 const date = new Date();
                 return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -137,7 +260,8 @@
             const scheduleRows = Array.from(document.querySelectorAll('.row-grid')).filter((row) => !row.classList.contains('bg-black'));
             scheduleRows.forEach((row) => {
                 const time = row.querySelector('.cell-time').textContent.replace(/\s+/g, ' ').trim();
-                const activity = row.querySelector('.cell-activity').textContent.replace(/\s+/g, ' ').trim();
+                const activityEl = row.querySelector('.activity-title') || row.querySelector('.cell-activity');
+                const activity = activityEl.textContent.replace(/\s+/g, ' ').trim();
                 const slug = `${time}-${activity}`.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
                 seenIds[slug] = (seenIds[slug] || 0) + 1;
                 const rowId = `${slug}-${seenIds[slug]}`;
